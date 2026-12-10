@@ -1,6 +1,6 @@
 # AI Agent Instructions
 
-See the [README](README.md) to install or update the harness in another project.
+See the [README](README.md) to install the harness in another project.
 
 ## AI Coding Harness
 

@@ -8,7 +8,7 @@ root instructions file. It does not install packages or change CI.
 
 ## Install in a new project
 
-Run this in the **target project**, starting from the empty repository.
+Run this in the **target project** the first time you install the harness.
 
 1. **Run the base setup first.** In your coding agent, invoke
    `/setup-matt-pocock-skills`. It sets up `docs/agents/` and an `## Agent skills`
@@ -40,35 +40,19 @@ The source repo is public; no GitHub sign-in is required to read it.
    If the setup is missing or incomplete, ask the user to finish it first.
    Read the target's architecture guidance, including `Architect.md` if present.
 3. **Check for collisions before writing.** Inspect the five destination
-   paths and any existing harness sections. Reuse identical files. On update,
-   compare with the recorded upstream commit to distinguish clean copies from
-   local edits. Resolve differing files or conflicting requirements with the
-   maintainer before writing unless you can verify the differences are clean
-   upstream changes. For an older `.ai/` install, also follow the migration
-   instructions below.
+   paths and the selected root instructions file. Reuse identical content.
+   Resolve differing files or conflicting requirements with the maintainer
+   before writing.
 4. **Install only the harness files.** Copy the five rule files listed below,
    unchanged, to their matching paths. Copy only the `## AI Coding Harness`
-   section from this repo's `AGENTS.md` into the selected root file, updating
-   it in place if installed. Keep all other sections and the setup's
-   configuration files intact. Within the harness section, keep one
-   provenance line: `<!-- AI Coding Harness: <repo-url>@<commit-sha> -->`.
+   section from this repo's `AGENTS.md` into the selected root file. Keep all
+   other sections and the setup's configuration files intact. Keep one
+   provenance line in the harness section:
+   `<!-- AI Coding Harness: <repo-url>@<commit-sha> -->`.
 5. **Verify and report.** Check all five links from the installed section and
    confirm the `## Agent skills` section and its configuration files are
    unchanged. Report the source commit, changed files, and unresolved
    conflicts. Reinstalling the same commit should produce no diff.
-
-### Upgrade from an older `.ai/` install
-
-- Use the recorded upstream commit to identify the old harness rule files and
-  sections. Replace only verified harness content with the new files and the
-  single `## AI Coding Harness` section. Remove the superseded `.ai/` copies
-  once the new links work. Leave unrelated `.ai/` content intact.
-- If `.ai/project-context.md` belongs to the old harness layout, move it to
-  `docs/agents/project-context.md`, preserving its content and fixing relative
-  links. If the destination already exists or old harness content has local
-  edits that cannot be separated safely, surface the collision before writing.
-- Check for remaining references to the moved files. Repoint harness
-  references and flag any project-owned references that still need updating.
 
 ### Core paths
 
@@ -102,15 +86,11 @@ Matt's setup. Omit unknown sections rather than guessing.
 <!-- Link to architecture/ADRs; record an approved exception with rule ID, scope, and rationale. -->
 ```
 
-### Agent tools and updates
+### Agent tools
 
 Automatic instruction discovery varies by tool. If your agent does not load
 the selected root instructions file, tell it to read the file explicitly or
 add a pointer in the tool's existing entry point.
-
-To update, reuse the install prompt with a desired tag or commit. The copied
-rules do not change until the target is updated. Changes to the upstream
-universal rules belong in this repo; local constraints belong in the target.
 
 Rule IDs are stable references for reviews and possible future automation.
 For example: `ARCH-004` — `orders` reads a private payments table; use the
