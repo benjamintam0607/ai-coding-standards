@@ -1,23 +1,28 @@
 # AI Coding Harness
 
-A reusable set of coding-agent instructions. It ships one entry point and five
-universal rule files. Each project keeps its own architecture, tooling, and
-local conventions; installing the harness does not add a runtime or change CI.
+A reusable set of coding-agent constraints. It sits on top of the skills from
+`setup-matt-pocock-skills`: that setup
+creates the project's issue tracker, triage labels, and glossary/ADR docs; this
+harness adds architecture, code, test, and workflow rules on top. It ships one
+entry point and five rule files. It does not install packages or change CI.
 
-## Install in another project
+## Install in a new project
 
-1. Open the **target repository** in your coding agent.
-2. Copy and paste this prompt as-is:
+Run this in the **target project**, starting from the empty repository.
+
+1. **Run the base setup first.** In your coding agent, invoke
+   `/setup-matt-pocock-skills`. It creates `AGENTS.md` with an `## Agent skills`
+   section and `docs/agents/`.
+2. **Add the harness.** In the same repository, paste this prompt as-is:
 
    > Install the AI Coding Harness in my current repository. Read the README at
    > https://github.com/benjamintam0607/ai-coding-standards and follow its
    > installation steps. Preserve my project's existing rules, flag conflicts
    > before overwriting anything, and show me the final diff.
 
-3. Review the diff. A fresh install adds `AGENTS.md` and the five rule files
-   under `.ai/`; it does not install packages or change your code or CI. For
-   future sessions, point the agent to `AGENTS.md` if it does not load it
-   automatically.
+3. **Review the diff.** Expect the five rule files under `.ai/` and new harness
+   sections in `AGENTS.md`. The `## Agent skills` section and `docs/agents/`
+   from step 1 should not change.
 
 The source repo is public; no GitHub sign-in is required to read it.
 
@@ -25,40 +30,46 @@ The source repo is public; no GitHub sign-in is required to read it.
 
 1. **Identify both repos.** Work in the target project's root. Resolve the
    upstream source to a single commit (use the requested ref, or the upstream
-   default branch if none was requested). Read this README and the six core
-   files below at that same commit. Read the source separately; do not clone
-   it into the target project.
-2. **Inspect the target.** Read its existing agent instructions, project
-   architecture (including `Architect.md` if present), and any `.ai/` files
-   that overlap with the core paths. Identify existing project-only rules
-   and which agent entry point the project already uses.
+   default branch if none was requested). Read this README and the core files
+   below at that same commit. Read the source separately; do not clone it into
+   the target project.
+2. **Check the prerequisite.** The target must have a `## Agent skills` section
+   in `AGENTS.md` and a `docs/agents/` directory from `setup-matt-pocock-skills`.
+   If either is missing, stop and tell the user to run that setup first. Then
+   inspect the target's existing agent instructions, project architecture
+   (including `Architect.md` if present), and any `.ai/` files that overlap with
+   the core paths.
 3. **Check for collisions before writing.** Reuse identical core files. For an
-   existing `AGENTS.md`, preserve its content and merge in the missing
-   reading triggers and precedence rules; do not replace it wholesale. If an
-   existing `.ai/` core file differs from upstream, or a target instruction
-   conflicts with a universal requirement, show the conflict and resolve it
-   with the maintainer before applying the install. On update, use the
-   recorded upstream commit to distinguish clean upstream copies from local
-   edits; a clean copy can be replaced with the new upstream version. Apply
-   the upstream `AGENTS.md` changes to the harness guidance while preserving
-   local sections. If the previous source cannot be verified or an edit
-   overlaps local guidance, treat it as a collision.
-4. **Install the six core paths.** Copy the five `.ai/` rule files unchanged.
-   Copy `AGENTS.md` if absent, or apply the merge from step 3. Record the
-   source URL and exact commit in the target `AGENTS.md` as one provenance
-   line: `<!-- AI Coding Harness: <repo-url>@<commit-sha> -->`.
-   Keep project-specific rules in their existing authoritative files. Where
-   useful, create or update `.ai/project-context.md` with verified project
-   facts and pointers. Do not copy this README over the target README.
+   existing `AGENTS.md`, preserve the `## Agent skills` section and all project
+   content; add the harness sections only. If an existing `.ai/` core file
+   differs from upstream, or a target instruction conflicts with a universal
+   requirement, show the conflict and resolve it with the maintainer before
+   applying the install. On update, use the recorded upstream commit to
+   distinguish clean upstream copies from local edits; a clean copy can be
+   replaced with the new upstream version. Apply the upstream `AGENTS.md`
+   changes to the harness sections while preserving local sections. If the
+   previous source cannot be verified or an edit overlaps local guidance,
+   treat it as a collision.
+4. **Install the core paths.** Copy the five `.ai/` rule files unchanged. Merge
+   this repo's `AGENTS.md` harness sections (Core principles, Prerequisite,
+   Required reading, Rule precedence) into the target `AGENTS.md`, keeping its
+   `## Agent skills` section. Record the source URL and exact commit in the
+   target `AGENTS.md` as one provenance line:
+   `<!-- AI Coding Harness: <repo-url>@<commit-sha> -->`. Keep project-specific
+   rules in their existing authoritative files. Where useful, create or update
+   `.ai/project-context.md` with verified project facts and pointers. Do not
+   copy `docs/agents/`, this README, or the `Agent skills` section into the
+   target.
 5. **Verify and report.** Confirm all five rule files are reachable from the
-   target `AGENTS.md`, existing guidance is preserved, and the diff is
-   limited to harness documentation. Report the source commit, changed
-   files, and any unresolved conflicts. Reinstalling the same commit with no
-   local changes should produce no diff.
+   target `AGENTS.md`, the `## Agent skills` section and `docs/agents/` are
+   unchanged, existing guidance is preserved, and the diff is limited to
+   `AGENTS.md` and `.ai/`. Report the source commit, changed files, and any
+   unresolved conflicts. Reinstalling the same commit with no local changes
+   should produce no diff.
 
 ### Core paths
 
-- [`AGENTS.md`](AGENTS.md) — task-specific reading triggers and rule precedence
+- [`AGENTS.md`](AGENTS.md) — entry point, prerequisite, reading triggers, and rule precedence
 - [`.ai/architecture.md`](.ai/architecture.md) — module ownership and dependencies
 - [`.ai/coding-standards.md`](.ai/coding-standards.md) — naming, typing, errors, and abstractions
 - [`.ai/design-patterns.md`](.ai/design-patterns.md) — when patterns help or hurt

@@ -1,5 +1,9 @@
 # Development Workflow
 
+This file adds harness checks around the project's own skills. Use the skills
+named in `docs/agents/` and `AGENTS.md` for grilling, TDD, and triage when they
+apply; the steps below are the constraint gates for code changes.
+
 ## WORK-001: Understand, locate, plan
 
 1. **Understand:** Identify the requested outcome, observable acceptance
