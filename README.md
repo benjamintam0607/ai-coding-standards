@@ -6,13 +6,20 @@ local conventions; installing the harness does not add a runtime or change CI.
 
 ## Install in another project
 
-Open the **target project** in your coding agent. Paste this prompt and replace
-`<repo-url>` with this repository's GitHub URL. The agent needs read access to
-the source repo.
+1. Open the **target repository** in your coding agent.
+2. Copy and paste this prompt as-is:
 
-> Initialize the AI Coding Harness in my current repository using `<repo-url>`.
-> Read the upstream README and follow its installation steps. Preserve existing
-> project rules, report conflicts, and show me the diff.
+   > Install the AI Coding Harness in my current repository. Read the README at
+   > https://github.com/benjamintam0607/ai-coding-standards and follow its
+   > installation steps. Preserve my project's existing rules, flag conflicts
+   > before overwriting anything, and show me the final diff.
+
+3. Review the diff. A fresh install adds `AGENTS.md` and the five rule files
+   under `.ai/`; it does not install packages or change your code or CI. For
+   future sessions, point the agent to `AGENTS.md` if it does not load it
+   automatically.
+
+The source repo is public; no GitHub sign-in is required to read it.
 
 ### Installation steps for the agent
 
